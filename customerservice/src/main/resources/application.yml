@@ -1,0 +1,56 @@
+spring:
+  application:
+    name: customer-service
+
+  # ? K?t n?i PostgreSQL
+  datasource:
+    url: jdbc:postgresql://localhost:5432/customer_db
+    username: customer_service
+    password: customer123
+    driver-class-name: org.postgresql.Driver
+
+  # ? JPA Configuration
+  jpa:
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    hibernate:
+      ddl-auto: update  # T? ??ng t?o b?ng
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        jdbc:
+          batch_size: 20
+
+server:
+  port: 8081  # ? Ch?y tr�n port 8081
+
+logging:
+  level:
+    com.example.customerservice: DEBUG
+    org.hibernate.SQL: DEBUG
+    org.hibernate.type.descriptor.sql.BasicBinder: TRACE
+# ===== CẤU HÌNH SERVER =====
+  server.port=8081
+  spring.application.name=customer-service
+  
+  # ===== CẤU HÌNH DATABASE =====
+  spring.datasource.url=jdbc:postgresql://localhost:5432/customer_db
+  spring.datasource.username=postgres
+  spring.datasource.password=123456
+  spring.jpa.hibernate.ddl-auto=update
+  
+  # ===== CẤU HÌNH EUREKA CLIENT =====
+  eureka.client.service-url.defaultZone=http://localhost:8761/eureka/
+  eureka.instance.prefer-ip-address=true
+  eureka.instance.instance-id=${spring.application.name}:${server.port}
+  
+  # ===== 🔴 CẤU HÌNH HEARTBEAT (GIẢM THỜI GIAN) =====
+  # Thời gian gửi heartbeat (mặc định: 30s)
+  eureka.instance.lease-renewal-interval-in-seconds=5
+  
+  # Thời gian Eureka chờ heartbeat trước khi xóa (mặc định: 90s)
+  eureka.instance.lease-expiration-duration-in-seconds=15
+  
+  # ===== LOGGING ĐỂ KIỂM TRA =====
+  logging.level.com.netflix.discovery=DEBUG
+  logging.level.com.example.customerservice=DEBUG
